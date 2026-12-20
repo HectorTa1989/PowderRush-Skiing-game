@@ -68,6 +68,7 @@ jobs:
           xcodebuild -project PowderRush.xcodeproj -scheme PowderRush -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/PowderRush.xcarchive" archive \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             PROVISIONING_PROFILE_SPECIFIER="$PROFILE_UUID" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
             CODE_SIGN_STYLE=Manual
       - name: Export signed IPA
         env:
