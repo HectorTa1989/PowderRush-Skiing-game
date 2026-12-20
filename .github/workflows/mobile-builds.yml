@@ -64,4 +64,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PowderRush-unsigned-ios-archive
-          path: \${{ runner.temp }}/PowderRush-unsigned.xcarchive.zip
+          path: ${{ runner.temp }}/PowderRush-unsigned.xcarchive.zip

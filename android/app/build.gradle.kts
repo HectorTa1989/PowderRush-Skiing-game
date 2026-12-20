@@ -9,7 +9,7 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/gameAssets"))
+sourceSets["main"].assets.srcDir("build/generated/gameAssets")
 }
 val copyGame by tasks.registering(Copy::class) {
     from(rootProject.file("../Powder Rush.html"))
