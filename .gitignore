@@ -2,3 +2,6 @@ node_modules/
 qa/
 dist/
 *.log
+.devin/
+*.mp4
+*.html
