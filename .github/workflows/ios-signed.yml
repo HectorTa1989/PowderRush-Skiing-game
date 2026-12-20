@@ -73,7 +73,7 @@ jobs:
       - name: Export signed IPA
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          EXPORT_METHOD: \${{ inputs.export_method }}
+          EXPORT_METHOD: ${{ inputs.export_method == 'app-store' && 'app-store-connect' || inputs.export_method }}
         run: |
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
