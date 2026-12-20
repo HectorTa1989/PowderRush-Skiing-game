@@ -1,0 +1,26 @@
+name: PowderRush
+options:
+  bundleIdPrefix: com.powderrush
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  PowderRush:
+    type: application
+    platform: iOS
+    sources:
+      - path: PowderRush
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.powderrush.game
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Powder Rush
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+    preBuildScripts:
+      - name: Bundle shared game
+        script: |
+          mkdir -p "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          cp "${SRCROOT}/../Powder Rush.html" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/index.html"
+        basedOnDependencyAnalysis: false
