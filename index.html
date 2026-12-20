@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062457">
+<title>Powder Rush • Freestyle Snowboarding</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="peak" viewBox="0 0 66 36"><path fill="currentColor" stroke="none" d="M0 34 26 4l5 6-20 24zm15 0L41 0l25 34H51L40 16l-3 5 7 13H31l5-4-3-4-6 8z"/></symbol>
+<symbol id="shirt" viewBox="0 0 24 24"><path d="M8 4 2 7l2 5 3-1v10h10V11l3 1 2-5-6-3a4 4 0 0 1-8 0Z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.2m3.3 0h.2m3.2 0h.2m3.3 0h.2m3.2 0h.2M5 12h.2m3.3 0h.2m3.2 0h.2m3.3 0h.2m3.2 0h.2M8 15h8"/></symbol>
+<symbol id="arrows" viewBox="0 0 32 24"><path d="M1 2h7l8 10-8 10H1l8-10zm12 0h7l8 10-8 10h-7l8-10z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11" stroke-width="3.5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<main id="menu">
+<div class="art"></div><canvas id="flakes"></canvas>
+<header><div class="brand"><svg><use href="#peak"/></svg>Freestyle Snowboarding</div>
+<nav><button id="locker" aria-label="Choose rider"><svg><use href="#shirt"/></svg><span>Rider</span></button><button id="help" aria-label="Controls"><svg><use href="#keyboard"/></svg><span>Controls</span></button>
+<button class="audio" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+<button id="full" aria-label="Full screen"><svg><use href="#expand"/></svg></button></nav></header>
+<section class="hero">
+<h1><span>Powder</span><strong>Rush<svg viewBox="0 0 140 100"><path fill="currentColor" stroke="none" d="M7 10 132 25 7 28zm-2 24 94 11-94 6zm-3 23 64 9-64 8z"/></svg></strong></h1>
+<button class="primary" id="play">Drop in <svg><use href="#arrows"/></svg></button>
+</section>
+<section class="courses">
+<div class="caption"><i></i>Select terrain</div>
+<div id="choices" role="group" aria-label="Select terrain"></div>
+</section>
+</main>
+<section id="hud" hidden>
+<div class="score"><small>Score</small><b id="points">0</b><em id="streak"></em></div>
+<div class="progress"><small id="route"></small><div><span id="bar"></span></div><span id="remaining"></span></div>
+<button id="stop" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+<div class="speed"><b id="kmh"></b> km/h</div>
+<div id="trick" aria-live="polite"></div>
+<div id="tips"></div>
+<div id="touch"><div><button data-key="left">‹</button><button data-key="right">›</button></div><div><button data-key="up">Tuck</button><button data-key="down">Brake</button><button data-key="grab">Grab</button><button data-key="jump">Jump</button></div></div>
+</section>
+<dialog id="panel"><div id="content"></div></dialog>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
