@@ -1,0 +1,65 @@
+name: Mobile builds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  android-apk:
+    name: Android debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - run: npm ci
+      - run: npm run build
+      - name: Build APK
+        working-directory: android
+        run: gradle :app:assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowderRush-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  ios-archive:
+    name: iOS unsigned archive
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Archive app
+        working-directory: ios
+        run: |
+          xcodebuild -project PowderRush.xcodeproj -scheme PowderRush -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/PowderRush.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+      - name: Package archive
+        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/PowderRush.xcarchive" "$RUNNER_TEMP/PowderRush-unsigned.xcarchive.zip"
+      - name: Upload iOS archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowderRush-unsigned-ios-archive
+          path: \${{ runner.temp }}/PowderRush-unsigned.xcarchive.zip
