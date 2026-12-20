@@ -82,7 +82,7 @@ jobs:
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
             <key>provisioningProfiles</key><dict>
-              <key>com.powderrush.game</key><string>$PROFILE_UUID</string>
+              <key>com.hectorta.powderrush</key><string>$PROFILE_UUID</string>
             </dict>
           </dict></plist>
           PLIST

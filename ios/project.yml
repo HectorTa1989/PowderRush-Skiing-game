@@ -11,7 +11,7 @@ targets:
       - path: PowderRush
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.powderrush.game
+        PRODUCT_BUNDLE_IDENTIFIER: com.hectorta.powderrush
         SWIFT_VERSION: "5.0"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Powder Rush
