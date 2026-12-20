@@ -58,10 +58,13 @@ jobs:
         working-directory: ios
         run: |
           xcodebuild -project PowderRush.xcodeproj -scheme PowderRush -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/PowderRush.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
-      - name: Package archive
-        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/PowderRush.xcarchive" "$RUNNER_TEMP/PowderRush-unsigned.xcarchive.zip"
-      - name: Upload iOS archive
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/PowderRush.xcarchive/Products/Applications/PowderRush.app" "$RUNNER_TEMP/Payload/"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/Payload" "$RUNNER_TEMP/PowderRush-unsigned.ipa"
+      - name: Upload iOS IPA
         uses: actions/upload-artifact@v4
         with:
-          name: PowderRush-unsigned-ios-archive
-          path: ${{ runner.temp }}/PowderRush-unsigned.xcarchive.zip
+          name: PowderRush-unsigned-ipa
+          path: ${{ runner.temp }}/PowderRush-unsigned.ipa
