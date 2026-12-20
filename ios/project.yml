@@ -23,4 +23,5 @@ targets:
         script: |
           mkdir -p "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
           cp "${SRCROOT}/../Powder Rush.html" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/index.html"
+          cp "${SRCROOT}/../logo/powder-rush-logo.png" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/powder-rush-logo.png"
         basedOnDependencyAnalysis: false
