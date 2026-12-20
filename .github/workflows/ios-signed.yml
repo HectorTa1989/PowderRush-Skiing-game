@@ -98,8 +98,8 @@ jobs:
           test -n "$ASC_KEY_ID"
           test -n "$ASC_ISSUER_ID"
           test -n "$ASC_PRIVATE_KEY_BASE64"
-          mkdir -p "$RUNNER_TEMP/private_keys"
-          echo "$ASC_PRIVATE_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          mkdir -p "$HOME/private_keys"
+          echo "$ASC_PRIVATE_KEY_BASE64" | base64 --decode > "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
           IPA_PATH=$(find "$RUNNER_TEMP/export" -name '*.ipa' -print -quit)
           xcrun altool --upload-app --type ios --file "$IPA_PATH" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
       - uses: actions/upload-artifact@v4
