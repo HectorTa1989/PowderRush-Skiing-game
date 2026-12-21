@@ -10,7 +10,7 @@ workflows:
         XCODE_PROJECT: ios/PowderRush.xcodeproj
         XCODE_SCHEME: PowderRush
     integrations:
-      app_store_connect: powder_rush_asc
+        app_store_connect: Powder Rush ASC
     scripts:
       - name: Install dependencies
         script: npm ci
