@@ -1,0 +1,38 @@
+workflows:
+  ios-app-store:
+    name: Powder Rush iOS App Store
+    environment:
+      xcode: 26.2
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.hectorta.powderrush
+      vars:
+        XCODE_PROJECT: ios/PowderRush.xcodeproj
+        XCODE_SCHEME: PowderRush
+    integrations:
+      app_store_connect: powder_rush_asc
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build web bundle
+        script: npm run build
+      - name: Generate Xcode project
+        script: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+      - name: Build IPA
+        script: |
+          xcode-project use-profiles
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME" \
+            --config Release
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_app_store: true
+        beta_groups:
+          - Internal Testers
